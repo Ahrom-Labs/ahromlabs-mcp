@@ -15,7 +15,18 @@ test("lists tools and returns a search result with a source URL", async () => {
     const queryKey = Object.keys(tool.inputSchema?.properties ?? {}).find((k) => /query|q|text/i.test(k)) ?? "query";
     const result = await client.callTool({ name: tool.name, arguments: { [queryKey]: "IBR 2026 Form IV Part A" } });
     const text = JSON.stringify(result.content ?? result);
+    assert.ok(!result.isError, `search answered: ${text.slice(0, 200)}`);
     assert.match(text, /ahromlabs\.com/, "results point back to ahromlabs.com pages");
+    assert.ok(tools.every((t) => t.annotations?.readOnlyHint === true), "every tool is marked read-only");
+
+    // The calculators (hosted server 1.1.0 and later): one call, checked against the page's worked figure.
+    if (tools.some((t) => t.name === "asme-hydrostatic-test-pressure")) {
+      assert.ok(tools.every((t) => t.outputSchema), "every tool has an outputSchema");
+      const hydro = await client.callTool({ name: "asme-hydrostatic-test-pressure", arguments: { rule: "i-hydro", mawp: 100 } });
+      assert.equal(hydro.structuredContent?.testPressure, 150, "Section I: 1.5 x MAWP");
+      const bad = await client.callTool({ name: "asme-hydrostatic-test-pressure", arguments: { rule: "i-hydro", mawp: "100" } });
+      assert.equal(bad.isError, true, "a string where a number belongs is refused");
+    }
   } finally {
     await client.close();
   }
