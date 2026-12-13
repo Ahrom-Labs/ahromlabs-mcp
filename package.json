@@ -1,7 +1,7 @@
 {
   "name": "ahromlabs-mcp",
-  "version": "0.1.0",
-  "description": "MCP server for Ahrom Labs' published guides: Indian ERP requirements, IBR 2026 boiler forms, interior BOQs, TallyPrime integration and AI assistants for business data.",
+  "version": "0.1.1",
+  "description": "MCP server for Ahrom Labs' published guides: search (Indian ERP, IBR 2026, ASME, interior BOQs, TallyPrime, US sales tax) and the guides' calculators.",
   "type": "module",
   "main": "index.js",
   "bin": { "ahromlabs-mcp": "index.js" },
@@ -9,7 +9,7 @@
     "start": "node index.js",
     "test": "node --test test/smoke.test.js"
   },
-  "keywords": ["mcp", "model-context-protocol", "erp", "tallyprime", "ibr", "boq", "india"],
+  "keywords": ["mcp", "model-context-protocol", "erp", "tallyprime", "ibr", "boq", "asme", "sales-tax", "india"],
   "homepage": "https://ahromlabs.com/agents",
   "repository": { "type": "git", "url": "https://github.com/Ahrom-Labs/ahromlabs-mcp.git" },
   "license": "MIT",

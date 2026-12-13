@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 // ahromlabs-mcp: a local (stdio) MCP server for Ahrom Labs' published content.
 //
-// It finds the hosted search server from the server card ahromlabs.com publishes, connects to it over
-// streamable HTTP, and offers its tools to your MCP client unchanged. The site is the single source of
-// truth: if the hosted endpoint moves, the card changes and this server follows, with no new release.
-// Read-only; public content only; no sign-in.
+// It finds the hosted server from the server card ahromlabs.com publishes, connects to it over streamable
+// HTTP, and offers its tools to your MCP client unchanged: `search` and the calculators from the site's
+// guides, with their descriptions, input and output schemas and annotations as the site defines them. The
+// site is the single source of truth: when it adds or changes a tool, or the endpoint moves, this server
+// follows with no new release. Read-only; public content only; no sign-in.
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { ListToolsRequestSchema, CallToolRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const CARD = process.env.AHROMLABS_SERVER_CARD ?? "https://ahromlabs.com/.well-known/mcp/server-card.json";
 
 let remote = null;
@@ -46,7 +47,7 @@ const server = new Server(
   {
     capabilities: { tools: {} },
     instructions:
-      "Searches Ahrom Labs' published pages: ERP requirements for Indian manufacturers and traders, IBR 2026 boiler forms and registration, interior BOQs, TallyPrime integration, and AI assistants over business data. Each result carries the URL of its page; cite it.",
+      "Search Ahrom Labs' published pages with the search tool; each result carries its page URL, cite it. The other tools are the calculators on those pages (ASME, inventory, landed cost, job cost, US sales tax nexus, ERP requirements, BOQ lines, IBR forms); each description links the page that explains it.",
   },
 );
 
