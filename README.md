@@ -2,7 +2,7 @@
 
 An MCP server for [Ahrom Labs](https://ahromlabs.com)' published guides: search them, and run the calculators on their pages. Topics: ERP requirements for Indian manufacturers and traders, IBR 2026 boiler forms, ASME pressure vessels, interior BOQs, TallyPrime integration, US sales tax and AI assistants over business data.
 
-It runs locally over stdio, reads the hosted endpoint from the server card at `https://ahromlabs.com/.well-known/mcp/server-card.json`, and offers that server's tools to your client unchanged, with the descriptions, input and output schemas and annotations the site defines. Read-only, public content only, no sign-in.
+It is a thin proxy: it runs locally over stdio, reads the hosted endpoint from the server card at `https://ahromlabs.com/.well-known/mcp/server-card.json`, and offers that server's tools to your client unchanged, with the descriptions, input and output schemas and annotations the site defines. Read-only, public content only, no sign-in.
 
 ## Tools
 
@@ -14,15 +14,20 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempo
 | `asme-hydrostatic-test-pressure` | Minimum ASME test pressure: Section VIII Div. 1 hydrostatic (UG-99(b)) or pneumatic (UG-100), or Section I (PG-99). |
 | `asme-shell-thickness` | Required thickness of a cylindrical or spherical shell under internal pressure (UG-27), optionally the MAWP of a given thickness. |
 | `asme-welder-continuity` | When a welder's Section IX qualification lapses (QW-322), from the last weld date. |
+| `asme-head-thickness` | Required thickness of a formed head (2:1 ellipsoidal, torispherical, hemispherical) under internal pressure (UG-32). |
+| `asme-external-pressure-cylinder` | Allowable external pressure (vacuum) of a cylinder (UG-28). |
+| `asme-nozzle-reinforcement` | Area-replacement check for a nozzle under internal pressure (UG-37). |
 | `reorder-point-safety-stock` | Reorder point and safety stock by the max-minus-average or service-level method. |
 | `india-import-landed-cost` | Landed cost of an import into India: assessable value, BCD, SWS, IGST and clearing charges. |
 | `job-cost-estimate` | Cost and margin of a machining or fabrication job; estimate vs actual variance. |
-| `us-sales-tax-nexus-check` | Whether sales into a US state cross its economic nexus threshold. |
+| `us-sales-tax-nexus-check` | Whether a seller must register in one US state: physical presence (including marketplace inventory) first, then the economic nexus threshold, lookback and grace period. |
+| `us-mechanics-lien-deadlines` | Mechanics lien notice and filing deadlines on a private commercial job, by state and role. |
+| `erp-cost-of-ownership` | Total cost of owning an ERP or inventory system over 1 to 5 years for a number of users. |
 | `erp-requirements-shortlist` | The testable ERP requirements that apply to an Indian manufacturer, trader or project business. |
 | `boq-line-check` | Checks one interior BOQ line for unit, quantity, specification and measurement basis. |
 | `ibr-form-lookup` | Finds Indian Boiler Regulations 2026 forms by number, title or purpose, with the Gazette PDF. |
 
-The calculators run the same code as the calculators on their pages, and each description links the page that explains it. The list is the hosted server's: when the site adds a tool, this server offers it without a new release.
+The calculators run the same code as the calculators on their pages, and each description links the page that explains it. The list is the hosted server's (16 tools on 14 Dec 2026): when the site adds a tool, this server offers it without a new release, so it can't drift from `https://ahromlabs.com/mcp`.
 
 ## Use it
 

@@ -12,7 +12,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { ListToolsRequestSchema, CallToolRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 
-const VERSION = "0.1.1";
+const VERSION = "0.1.2";
 const CARD = process.env.AHROMLABS_SERVER_CARD ?? "https://ahromlabs.com/.well-known/mcp/server-card.json";
 
 let remote = null;
@@ -47,7 +47,7 @@ const server = new Server(
   {
     capabilities: { tools: {} },
     instructions:
-      "Search Ahrom Labs' published pages with the search tool; each result carries its page URL, cite it. The other tools are the calculators on those pages (ASME, inventory, landed cost, job cost, US sales tax nexus, ERP requirements, BOQ lines, IBR forms); each description links the page that explains it.",
+      "Search Ahrom Labs' published pages with the search tool; each result carries its page URL, cite it. The other tools are the calculators on those pages (ASME, inventory, landed cost, job cost, US sales tax nexus, US mechanics lien deadlines, ERP cost of ownership and requirements, BOQ lines, IBR forms); each description links the page that explains it.",
   },
 );
 

@@ -1,6 +1,6 @@
 {
   "name": "ahromlabs-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server for Ahrom Labs' published guides: search (Indian ERP, IBR 2026, ASME, interior BOQs, TallyPrime, US sales tax) and the guides' calculators.",
   "type": "module",
   "main": "index.js",
