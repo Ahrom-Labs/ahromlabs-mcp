@@ -11,6 +11,7 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempo
 | Tool | What it does |
 |---|---|
 | `search` | Searches the guides; returns passages, best first, each with the URL of its page. Up to 10 searches a minute per address and a monthly allowance shared by everyone. |
+| `get-page` | Returns one ahromlabs.com page in full as Markdown, from its URL or path (such as `/asme/u-stamp`), so a search result can be read whole. Not counted against the search allowance. |
 | `asme-hydrostatic-test-pressure` | Minimum ASME test pressure: Section VIII Div. 1 hydrostatic (UG-99(b)) or pneumatic (UG-100), or Section I (PG-99). |
 | `asme-shell-thickness` | Required thickness of a cylindrical or spherical shell under internal pressure (UG-27), optionally the MAWP of a given thickness. |
 | `asme-welder-continuity` | When a welder's Section IX qualification lapses (QW-322), from the last weld date. |
@@ -27,7 +28,7 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempo
 | `boq-line-check` | Checks one interior BOQ line for unit, quantity, specification and measurement basis. |
 | `ibr-form-lookup` | Finds Indian Boiler Regulations 2026 forms by number, title or purpose, with the Gazette PDF. |
 
-The calculators run the same code as the calculators on their pages, and each description links the page that explains it. The list is the hosted server's (16 tools on 14 Dec 2026): when the site adds a tool, this server offers it without a new release, so it can't drift from `https://ahromlabs.com/mcp`.
+The calculators run the same code as the calculators on their pages, and each description links the page that explains it. The list is the hosted server's (17 tools on 14 Dec 2026, after `get-page` was added): when the site adds a tool, this server offers it without a new release, so it can't drift from `https://ahromlabs.com/mcp`.
 
 ## Use it
 
